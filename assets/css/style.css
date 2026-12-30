@@ -220,32 +220,60 @@ img { max-width: 100%; height: auto; }
 /* ── 메인 ─────────────────────────────────────────────── */
 .site-main { flex: 1 0 auto; }
 
-/* ── 홈: 히어로 ───────────────────────────────────────── */
-.hero { padding: 0.6rem 0 2.1rem; }
+/* ── 홈: 히어로 (칠판 수학 배경) ──────────────────────── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 1.9rem;
+  padding: clamp(1.7rem, 4.2vw, 2.7rem) clamp(1.25rem, 3.6vw, 2.3rem);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #14181d;
+  background-image:
+    linear-gradient(180deg, rgba(9, 12, 16, 0.52) 0%, rgba(9, 12, 16, 0.66) 55%, rgba(9, 12, 16, 0.82) 100%),
+    url('/assets/images/hero-chalkboard.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #f5f7fb;
+  box-shadow: 0 14px 34px rgba(12, 15, 22, 0.22);
+}
 
 .hero-kicker {
   margin: 0 0 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--accent);
+  color: #c9d2ff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 
 .hero-title {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 4.2vw, 2.45rem);
+  font-size: clamp(1.7rem, 4.2vw, 2.45rem);
   font-weight: 760;
   line-height: 1.24;
   letter-spacing: -0.032em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.55);
+  word-break: keep-all;
 }
 
 .hero-desc {
   margin: 0;
   max-width: 40rem;
-  color: var(--text-soft);
+  color: rgba(238, 242, 249, 0.88);
   font-size: 1rem;
   line-height: 1.75;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.62);
+}
+[data-theme="dark"] .hero {
+  background-image:
+    linear-gradient(180deg, rgba(6, 8, 11, 0.56) 0%, rgba(6, 8, 11, 0.7) 55%, rgba(6, 8, 11, 0.86) 100%),
+    url('/assets/images/hero-chalkboard.jpg');
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
 }
 
 /* ── 홈: 카테고리 필터 ───────────────────────────────── */
@@ -707,6 +735,9 @@ img { max-width: 100%; height: auto; }
   .container--post,
   .container--page { padding-top: 1.3rem; }
 
+  .hero { margin-bottom: 1.5rem; padding: 1.5rem 1.2rem 1.55rem; border-radius: 14px; }
+  .hero-desc { font-size: 0.94rem; line-height: 1.7; }
+
   .filter-section { top: 3.15rem; margin-left: -0.25rem; margin-right: -0.25rem; padding-left: 0.25rem; padding-right: 0.25rem; }
 
   .post-card { padding: 1.15rem 1.15rem 1.05rem; }
@@ -730,4 +761,6 @@ img { max-width: 100%; height: auto; }
 @media print {
   .site-header, .site-footer, .theme-toggle, .filter-section, .back-link { display: none !important; }
   body { background: #fff; color: #000; }
+  .hero { background: #fff !important; color: #000; border-color: #ccc; box-shadow: none; }
+  .hero-kicker, .hero-title, .hero-desc { color: #000; text-shadow: none; }
 }
