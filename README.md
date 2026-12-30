@@ -29,7 +29,7 @@ Jekyll(GitHub Pages 네이티브) + KaTeX(CDN) 구조라서 Node/npm 같은 빌�
 
 1. Obsidian 왼쪽 파일 목록에서 `_posts` 폴더를 엽니다.
 2. 새 노트를 만들고 파일 이름을 **`YYYY-MM-DD-영문-슬러그.md`** 형식으로 정합니다.
-   예: `2027-01-05-knu-return-guide.md`
+   예: `2027-01-05-integral-note.md`
 3. 아래 템플릿을 그대로 붙여 넣고 내용을 채웁니다.
    (이 저장소의 `_templates/new-post.md`에 같은 템플릿이 들어 있습니다.
    Obsidian 설정 → 코어 플러그인 → **템플릿**에서 템플릿 폴더를 `_templates`로 지정하면
