@@ -124,4 +124,15 @@
   } else {
     boot();
   }
+
+  /* ───────────────────────── 4. Service Worker (오프라인 캐시) ───────────────────────── */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('/sw.js').catch(function () {
+          // 등록 실패(미지원 브라우저·file:// 등)는 조용히 무시
+        });
+      } catch (e) {}
+    });
+  }
 })();
