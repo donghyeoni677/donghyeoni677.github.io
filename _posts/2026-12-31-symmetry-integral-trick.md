@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "치환 한 줄로 끝내는 대칭 정적분 (King's Property)"
-date: 2026-12-31 02:10:00 +0900
+date: 2026-12-31 01:30:00 +0900
 category: "수학 정리"
 description: "x를 a+b-x로 바꾸는 한 줄 치환으로 대칭 정적분 공식을 증명하고, 0부터 π/2까지 √sin x / (√sin x + √cos x) 적분을 π/4로 계산합니다."
 tags: [미적분, 정적분, 치환적분]
