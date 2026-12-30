@@ -6,7 +6,7 @@
  *   - 네트워크가 없을 때만 캐시에 저장된 화면/자원을 돌려준다.
  * 캐시 내용을 바꿀 때는 CACHE 버전만 올리면 된다. (예: 'math-log-v2')
  */
-const CACHE = 'math-log-v1';
+const CACHE = 'math-log-v2';
 
 const PRECACHE = [
   '/',
