@@ -1,0 +1,51 @@
+---
+layout: default
+title: 글 목록
+description: "공군 복학생의 전자공학 로그 · 수학 정리와 복학 기록"
+---
+<div class="container container--home">
+  <section class="hero">
+    <p class="hero-kicker">공군 복학생의 전자공학 로그</p>
+    <h1 class="hero-title">수학 정리와 복학 기록</h1>
+    <p class="hero-desc">
+      미적분·선형대수 문제 풀이, 복학과 수강신청 준비, 전공 공부 기록을 한 곳에 차곡차곡 쌓아 둡니다.
+      오프라인에서 쓴 메모와 LaTeX 수식이 그대로 올라옵니다.
+    </p>
+  </section>
+
+  <section class="filter-section" aria-label="카테고리 필터">
+    <div class="filter-bar" role="tablist" aria-label="글 카테고리">
+      <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+        전체 <span class="filter-count">{{ site.posts | size }}</span>
+      </button>
+      {%- for cat in site.blog_categories %}
+      {%- assign cat_posts = site.posts | where: "category", cat %}
+      <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="{{ cat | escape }}">
+        {{ cat }} <span class="filter-count">{{ cat_posts | size }}</span>
+      </button>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="post-list" id="post-list" aria-live="polite">
+    {%- for post in site.posts %}
+    <article class="post-card" data-category="{{ post.category | escape }}">
+      <div class="post-card-meta">
+        {%- if post.category -%}
+        <span class="badge" data-category="{{ post.category }}">{{ post.category }}</span>
+        {%- endif -%}
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      </div>
+      <h2 class="post-card-title">
+        <a class="post-card-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+      <p class="post-card-desc">
+        {{ post.description | default: post.excerpt | strip_html | strip | truncate: 130 }}
+      </p>
+      <span class="post-card-more" aria-hidden="true">읽기 →</span>
+    </article>
+    {%- endfor %}
+  </section>
+
+  <p class="empty-state" id="empty-state" hidden>아직 이 카테고리의 글이 없습니다. 곧 올라올 예정이에요.</p>
+</div>

@@ -1,0 +1,15 @@
+# Jekyll 빌드 산출물
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Obsidian 작업 상태 (노트·설정은 필요하면 커밋해도 됨)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+*.swp

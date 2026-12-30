@@ -1,0 +1,55 @@
+# ── 사이트 기본 정보 ──────────────────────────────────────────────
+title: "전자공학 로그"
+tagline: "공군 복학생의 전자공학 로그 · 수학 정리와 복학 기록"
+description: "공군 복학생의 전자공학 로그 · 수학 정리와 복학 기록"
+author: "donghyeoni677"
+lang: ko-KR
+timezone: Asia/Seoul
+
+url: "https://donghyeoni677.github.io"
+baseurl: ""
+
+# 글 주소: /posts/글-슬러그/
+permalink: /posts/:title/
+
+# ── 마크다운 / 수식 ──────────────────────────────────────────────
+# GitHub Pages 기본 엔진인 kramdown을 그대로 씁니다. (추가 플러그인/빌드 도구 불필요)
+# math_engine: mathjax 는 kramdown에 내장된 엔진으로, $$ ... $$ 블록을
+# \( ... \) / \[ ... \] 텍스트로 출력합니다. 그 결과를 브라우저에서
+# KaTeX auto-render가 읽어 교과서처럼 렌더링합니다.
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# ── 플러그인 (GitHub Pages에서 기본 허용되는 것만) ──────────────
+plugins:
+  - jekyll-sitemap
+
+# ── 기본 레이아웃 ────────────────────────────────────────────────
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# ── 블로그 카테고리 (홈 화면 필터 순서) ─────────────────────────
+blog_categories:
+  - 수학 정리
+  - 복학·수강신청
+  - 물리·전공
+  - 일상
+
+# ── 빌드에서 제외 ───────────────────────────────────────────────
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore

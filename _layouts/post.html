@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<div class="container container--post">
+  <article class="post">
+    <a class="back-link" href="{{ '/' | relative_url }}">
+      <span aria-hidden="true">←</span> 글 목록
+    </a>
+
+    <header class="post-header">
+      <div class="post-meta">
+        {%- if page.category -%}
+        <span class="badge" data-category="{{ page.category }}">{{ page.category }}</span>
+        {%- endif -%}
+        <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %m월 %d일' }}</time>
+        <span class="post-readtime">약 {{ page.content | strip_html | strip | number_of_words | divided_by: 300 | plus: 1 }}분</span>
+      </div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.description -%}
+      <p class="post-lead">{{ page.description }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="post-content prose">
+      {{ content }}
+    </div>
+
+    <footer class="post-footer">
+      {%- if page.tags and page.tags.size > 0 -%}
+      <ul class="tag-list" aria-label="태그">
+        {%- for tag in page.tags -%}
+        <li class="tag">#{{ tag }}</li>
+        {%- endfor -%}
+      </ul>
+      {%- endif -%}
+      <a class="back-link back-link--bottom" href="{{ '/' | relative_url }}">
+        <span aria-hidden="true">←</span> 글 목록으로 돌아가기
+      </a>
+    </footer>
+  </article>
+</div>
