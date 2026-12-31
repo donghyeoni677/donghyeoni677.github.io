@@ -228,8 +228,8 @@ img { max-width: 100%; height: auto; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: clamp(9rem, 16vw, 11.5rem);
+  justify-content: flex-start;
+  min-height: 12.8rem;
   margin: 0 0 1.9rem;
   padding: clamp(1.7rem, 4.2vw, 2.7rem) clamp(1.25rem, 3.6vw, 2.3rem);
   border-radius: 18px;
@@ -771,7 +771,7 @@ img { max-width: 100%; height: auto; }
   .container--post,
   .container--page { padding-top: 1.3rem; }
 
-  .hero { margin-bottom: 1.5rem; padding: 1.45rem 1.2rem; border-radius: 14px; }
+  .hero { min-height: 12.4rem; margin-bottom: 1.5rem; padding: 1.5rem 1.2rem 1.55rem; border-radius: 14px; }
 
   .filter-section { top: 3.15rem; margin-left: -0.25rem; margin-right: -0.25rem; padding-left: 0.25rem; padding-right: 0.25rem; }
 
