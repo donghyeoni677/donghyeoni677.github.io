@@ -423,7 +423,7 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 .badge[data-category="수학 정리"] { color: var(--c-math); background: var(--c-math-bg); }
-.badge[data-category="복학·수강신청"] { color: var(--c-reg); background: var(--c-reg-bg); }
+.badge[data-category="수강신청"] { color: var(--c-reg); background: var(--c-reg-bg); }
 .badge[data-category="물리·전공"] { color: var(--c-phy); background: var(--c-phy-bg); }
 .badge[data-category="일상"] { color: var(--c-life); background: var(--c-life-bg); }
 
