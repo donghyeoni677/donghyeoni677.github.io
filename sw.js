@@ -14,7 +14,7 @@
  * 같은 파일이라도 배포마다 다른 URL이 된다. 캐시 키는 원래 요청 URL 그대로 쓰고,
  * 오프라인 폴백만 ignoreSearch로 쿼리스트링을 무시해 PRECACHE 항목과 매칭한다.
  */
-const CACHE = 'math-log-v10';
+const CACHE = 'math-log-v11';
 
 const KATEX_FONTS = [
   'KaTeX_AMS-Regular.woff',
