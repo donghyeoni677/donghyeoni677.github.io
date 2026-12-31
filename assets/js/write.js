@@ -23,7 +23,7 @@
   var REPO_NAME = 'donghyeoni677.github.io';
   var REPO_BRANCH = 'main';
   var POSTS_DIR = '_posts';
-  var SITE_ORIGIN = 'https://donghyeoni677.github.io';
+  var SITE_ORIGIN = 'https://electronic-engineering.dev';
   var API_ROOT = 'https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME;
 
   var hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
