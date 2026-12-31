@@ -13,6 +13,7 @@ description: "공군 복학생의 전자공학 로그 · 수학 정리와 복학
     </p>
   </section>
 
+  {%- if site.posts.size > 0 %}
   <section class="filter-section" aria-label="카테고리 필터">
     <div class="filter-bar" role="tablist" aria-label="글 카테고리">
       <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
@@ -26,6 +27,7 @@ description: "공군 복학생의 전자공학 로그 · 수학 정리와 복학
       {%- endfor %}
     </div>
   </section>
+  {%- endif %}
 
   <section class="post-list" id="post-list" aria-live="polite">
     {%- for post in site.posts %}
@@ -47,5 +49,9 @@ description: "공군 복학생의 전자공학 로그 · 수학 정리와 복학
     {%- endfor %}
   </section>
 
+  {%- if site.posts.size > 0 %}
   <p class="empty-state" id="empty-state" hidden>아직 이 카테고리의 글이 없습니다. 곧 올라올 예정이에요.</p>
+  {%- else %}
+  <p class="empty-state" id="empty-state">아직 올라온 글이 없습니다. 곧 올라올 예정이에요.</p>
+  {%- endif %}
 </div>
