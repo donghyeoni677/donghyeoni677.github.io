@@ -63,7 +63,6 @@
       <nav class="site-nav" aria-label="주요 메뉴">
         <a class="nav-link{% if page.url == '/' or page.layout == 'post' or page.layout == 'home' %} is-active{% endif %}" href="{{ '/' | relative_url }}">글 목록</a>
         <a class="nav-link{% if page.url contains '/about' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
-        <a class="nav-link{% if page.url contains '/write' %} is-active{% endif %}" href="{{ '/write/' | relative_url }}">글쓰기</a>
       </nav>
 
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크모드 전환" title="다크모드 전환">
