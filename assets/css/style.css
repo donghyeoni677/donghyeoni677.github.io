@@ -642,6 +642,41 @@ img { max-width: 100%; height: auto; }
   font-weight: 650;
 }
 
+/* ── 임베드 플레이어 (유튜브·스포티파이) ─────────────── */
+.embed-player {
+  margin: 1.6rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.prose > .embed-player:first-child { margin-top: 0; }
+.prose > .embed-player:last-child { margin-bottom: 0; }
+
+.embed-player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.embed-youtube {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.embed-youtube iframe {
+  height: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.embed-spotify {
+  background: var(--bg-soft);
+}
+.embed-spotify iframe {
+  height: var(--embed-height, 152px);
+  border-radius: var(--radius);
+}
+
 /* ── KaTeX ───────────────────────────────────────────── */
 .katex {
   font-size: 1.08em;
@@ -747,6 +782,9 @@ img { max-width: 100%; height: auto; }
   .prose { font-size: 0.98rem; line-height: 1.82; }
   .prose h2 { font-size: 1.22rem; }
   .katex { font-size: 1.04em; }
+
+  .embed-player { margin: 1.3rem 0; border-radius: 12px; }
+  .embed-spotify iframe { border-radius: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

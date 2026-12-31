@@ -113,6 +113,16 @@ $$
 3. Obsidian이 `![[파일이름.png]]` 같은 위키링크를 넣어 줬다면, 위의 일반 마크다운 링크로 바꿔 주세요.
    (GitHub Pages는 위키링크를 해석하지 않습니다.)
 
+### 글에 노래 넣기 (유튜브 · 스포티파이)
+
+유튜브나 스포티파이 링크를 **한 줄에 단독으로** 붙여 넣으면 자동으로 플레이어가 됩니다.
+(문장 중간에 섞은 링크는 그냥 일반 링크로 남습니다.)
+
+```markdown
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
+```
+
 ---
 
 ## 2. 인터넷 연결됐을 때 글 올리기 (게시)
