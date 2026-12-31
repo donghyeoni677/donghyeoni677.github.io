@@ -32,8 +32,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
 
-  <!-- KaTeX 스타일 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <!-- KaTeX 스타일 (저장소에 포함된 로컬 번들 — 오프라인에서도 수식이 그대로 보임) -->
+  <link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <!-- 사이트 스타일 -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -64,6 +64,7 @@
       <nav class="site-nav" aria-label="주요 메뉴">
         <a class="nav-link{% if page.url == '/' or page.layout == 'post' or page.layout == 'home' %} is-active{% endif %}" href="{{ '/' | relative_url }}">글 목록</a>
         <a class="nav-link{% if page.url contains '/about' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
+        <a class="nav-link{% if page.url contains '/write' %} is-active{% endif %}" href="{{ '/write/' | relative_url }}">글쓰기</a>
       </nav>
 
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크모드 전환" title="다크모드 전환">
@@ -92,9 +93,9 @@
     </div>
   </footer>
 
-  <!-- KaTeX: CDN + auto-render -->
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <!-- KaTeX: 저장소에 포함된 로컬 번들 (오프라인에서도 수식 렌더링) -->
+  <script defer src="{{ '/assets/vendor/katex/katex.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/vendor/katex/contrib/auto-render.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script defer src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

@@ -1,0 +1,103 @@
+---
+layout: default
+---
+<div class="container container--write">
+  <div class="write-app" id="write-app" data-view="write">
+    <header class="write-head">
+      <div class="write-head-text">
+        <h1 class="page-title">글쓰기</h1>
+        <p class="write-sub">오프라인에서 써도 대기열에 저장되고, 인터넷이 연결되면 GitHub로 자동 업로드됩니다.</p>
+      </div>
+      <button class="gh-badge" id="gh-badge" type="button" aria-expanded="false" aria-controls="gh-panel">
+        <span class="gh-dot" aria-hidden="true"></span>
+        <span id="gh-badge-text">GitHub 연결</span>
+      </button>
+    </header>
+
+    <section class="gh-panel" id="gh-panel" aria-label="GitHub 연결 설정" hidden>
+      <label class="field-label" for="gh-token">GitHub Fine-grained Token</label>
+      <div class="gh-row">
+        <input id="gh-token" class="input" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="github_pat_...">
+        <button class="btn btn--primary" id="gh-save" type="button">저장</button>
+      </div>
+      <div class="gh-row gh-row--actions">
+        <button class="btn btn--ghost" id="gh-test" type="button">연결 테스트</button>
+        <button class="btn btn--ghost btn--danger" id="gh-remove" type="button">토큰 삭제</button>
+        <span class="muted gh-saved" id="gh-saved">저장된 토큰 없음</span>
+      </div>
+      <p class="gh-msg" id="gh-msg" role="status" aria-live="polite"></p>
+      <p class="gh-note">토큰은 이 기기 브라우저에만 저장되며, GitHub 서버 외 어디로도 전송되지 않습니다.</p>
+      <p class="gh-help">발급: GitHub → Settings → Developer settings → Fine-grained tokens → 저장소 <code>donghyeoni677.github.io</code> 선택, 권한 <strong>Contents: Read and write</strong>.</p>
+    </section>
+
+    <div class="write-tabs" role="tablist" aria-label="작성 및 미리보기">
+      <button class="write-tab is-active" type="button" role="tab" aria-selected="true" data-view="write">작성</button>
+      <button class="write-tab" type="button" role="tab" aria-selected="false" data-view="preview">미리보기</button>
+    </div>
+
+    <div class="write-meta">
+      <div class="field">
+        <label class="field-label" for="post-title">제목</label>
+        <input id="post-title" class="input" type="text" placeholder="글 제목" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="post-category">카테고리</label>
+          <select id="post-category" class="input">
+            {%- for cat in site.blog_categories %}
+            <option value="{{ cat | escape }}">{{ cat }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="post-tags">태그 (쉼표 구분)</label>
+          <input id="post-tags" class="input" type="text" placeholder="미적분, 정적분" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="write-grid">
+      <div class="write-editor">
+        <label class="field-label" for="post-body">본문 (Markdown + LaTeX)</label>
+        <div class="math-toolbar" role="toolbar" aria-label="수식 입력">
+          <button type="button" class="math-btn" data-tex="inline" title="인라인 수식 $ ... $">$ $</button>
+          <button type="button" class="math-btn" data-tex="block" title="블록 수식 $$ ... $$">$$ $$</button>
+          <button type="button" class="math-btn" data-tex="frac" title="분수">\frac{}{}</button>
+          <button type="button" class="math-btn" data-tex="int" title="적분">\int</button>
+          <button type="button" class="math-btn" data-tex="sum" title="시그마">\sum</button>
+          <button type="button" class="math-btn" data-tex="lim" title="극한">\lim</button>
+          <button type="button" class="math-btn" data-tex="sqrt" title="루트">\sqrt{}</button>
+          <button type="button" class="math-btn" data-tex="pmatrix" title="행렬">pmatrix</button>
+        </div>
+        <textarea id="post-body" class="write-textarea" spellcheck="false" placeholder="본문을 마크다운으로 씁니다. 인라인 수식은 $...$, 블록 수식은 $$ 한 줄로 감쌉니다."></textarea>
+        <div class="write-editor-foot">
+          <span id="draft-status" class="muted" aria-live="polite"></span>
+          <span class="muted">블록 수식은 <code>$$</code>만 있는 줄로 열고 닫습니다.</span>
+        </div>
+      </div>
+
+      <div class="write-preview" id="write-preview">
+        <div class="field-label">미리보기</div>
+        <div class="preview-body prose" id="preview-body"></div>
+      </div>
+    </div>
+
+    <div class="write-actions">
+      <span class="write-mode" id="write-mode" hidden>대기열 글을 수정 중 <button type="button" class="link-btn" id="edit-cancel">취소</button></span>
+      <button class="btn btn--primary btn--publish" id="publish-btn" type="button">게시</button>
+    </div>
+
+    <div class="write-notice" id="write-notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="queue-head">
+        <h2 id="queue-title" class="queue-title">게시 대기열 <span class="queue-count" id="queue-count">0</span></h2>
+        <button class="btn btn--ghost" id="flush-btn" type="button">지금 올리기</button>
+      </div>
+      <p class="queue-hint" id="queue-hint">오프라인에서 게시한 글이 여기에 저장됩니다.</p>
+      <ul class="queue-list" id="queue-list"></ul>
+      <p class="queue-empty" id="queue-empty">대기열이 비어 있습니다.</p>
+    </section>
+  </div>
+</div>
+<script defer src="{{ '/assets/js/write.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

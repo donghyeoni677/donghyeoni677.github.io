@@ -85,6 +85,9 @@
       return;
     }
 
+    // /write/ 글쓰기 화면은 write.js가 미리보기 영역만 골라 렌더링한다.
+    if (document.getElementById('write-app')) return;
+
     // kramdown의 mathjax 엔진이 <script type="math/tex"> 형태로 출력하는 경우를
     // \( ... \) / \[ ... \] 텍스트로 바꿔 KaTeX가 인식하게 함
     Array.prototype.forEach.call(
@@ -285,8 +288,8 @@
     return wrap;
   }
 
-  function renderEmbeds() {
-    var root = document.querySelector('.post-content');
+  function renderEmbeds(target) {
+    var root = target || document.querySelector('.post-content');
     if (!root) return;
     var paragraphs = root.querySelectorAll('p');
     Array.prototype.forEach.call(paragraphs, function (p) {
@@ -323,6 +326,16 @@
         });
       } catch (e) {}
     });
+  }
+
+  /* /write/ 미리보기 등 다른 스크립트에서 임베드 로직을 재사용할 수 있게 노출 */
+  if (typeof window !== 'undefined') {
+    window.MathLogEmbeds = {
+      parseEmbedUrl: parseEmbedUrl,
+      findStandaloneUrl: findStandaloneUrl,
+      createEmbedElement: createEmbedElement,
+      renderEmbeds: renderEmbeds
+    };
   }
 
   /* 로컬 Node/QuickJS 단위 테스트에서만 파서를 내보냄 (브라우저 전역 오염 없음) */
