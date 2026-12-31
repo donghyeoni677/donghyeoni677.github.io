@@ -1,9 +1,9 @@
-# 전자공학 로그 — GitHub Pages 블로그
+# 수학, 전자공학 그리고 일상 — GitHub Pages 블로그
 
 주소: <https://donghyeoni677.github.io>
 저장소: <https://github.com/donghyeoni677/donghyeoni677.github.io>
 
-공군 복학생의 전자공학 로그 · 수학 정리와 복학 기록을 남기는 개인 블로그입니다.
+수학, 전자공학 그리고 일상 — 수학 문제 풀이와 전공 공부, 일상 기록을 남기는 개인 블로그입니다.
 Jekyll(GitHub Pages 네이티브) + KaTeX(CDN) 구조라서 Node/npm 같은 빌드 도구 없이
 글을 올리면 GitHub Pages가 알아서 사이트를 만들어 줍니다.
 
@@ -189,4 +189,4 @@ donghyeoni677.github.io/
 - 소속 부대명, 상세 복무 이력
 - 수험번호, 성적표, 불합격 기록 등 개인 신상 정보
 
-공개 소개 문구는 "공군 복학생의 전자공학 로그 · 수학 정리와 복학 기록" 수준으로만 유지합니다.
+공개 소개 문구는 "수학, 전자공학 그리고 일상" 수준으로만 유지합니다.

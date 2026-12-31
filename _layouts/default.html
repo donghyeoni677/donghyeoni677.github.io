@@ -85,8 +85,10 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+      {%- if site.tagline and site.tagline != site.title %}
       <span class="footer-dot" aria-hidden="true">·</span>
       <span>{{ site.tagline }}</span>
+      {%- endif %}
     </div>
   </footer>
 

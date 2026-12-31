@@ -2,7 +2,7 @@
 layout: page
 title: 소개
 permalink: /about/
-description: "수학, 전자공학 그리고 일상 — 수학 정리와 복학 기록"
+description: "수학, 전자공학 그리고 일상"
 ---
 
 ## 개요
