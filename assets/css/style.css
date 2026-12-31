@@ -1198,6 +1198,7 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 900px) {
   .sk-row.sk-scroll { flex-wrap: wrap; overflow-x: visible; }
   .sk-group { flex-wrap: wrap; border-radius: 22px; flex: 0 1 auto; max-width: 100%; }
+  .sk-color-row .sk-group.sk-color-scroll { flex-wrap: nowrap; border-radius: 999px; flex: 1 1 auto; }
 }
 .sk-scroll::-webkit-scrollbar { display: none; }
 .sk-group {
@@ -1212,6 +1213,17 @@ img { max-width: 100%; height: auto; }
   min-width: 0;
 }
 .sk-colors { gap: 0; padding: 2px 4px; }
+.sk-color-row { gap: 6px; }
+.sk-color-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 4px;
+}
+.sk-color-scroll::-webkit-scrollbar { display: none; }
 .sk-btn {
   height: 44px;
   padding: 0 12px;
@@ -1317,6 +1329,47 @@ img { max-width: 100%; height: auto; }
   margin: 0;
   cursor: pointer;
 }
+/* ── 전체 색 팔레트 (28색: 기본·선명·파스텔 + 최근 쓴 색 6) ── */
+.sk-palette-toggle {
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.sk-palette-toggle[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 700;
+}
+.sk-caret { display: inline-block; font-size: 0.72rem; line-height: 1; transition: transform 0.15s ease; }
+.sk-palette-toggle[aria-expanded="true"] .sk-caret { transform: rotate(180deg); }
+.sk-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px;
+  min-width: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.sk-palette[hidden], .sk-pal-group[hidden] { display: none; }
+.sk-pal-group { display: flex; align-items: flex-start; gap: 2px; min-width: 0; }
+.sk-pal-label {
+  flex: 0 0 38px;
+  padding-top: 14px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.sk-pal-swatches { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.sk-swatch.sk-recent::before { border-color: rgba(0, 0, 0, 0.22); }
 .sk-width {
   flex: 1 1 auto;
   min-width: 0;

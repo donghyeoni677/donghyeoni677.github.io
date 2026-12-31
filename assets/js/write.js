@@ -72,7 +72,7 @@
   var IDB_STORE = 'images';
   var LS_IMG_PREFIX = 'mathlog_img_v1:';
   var LS_SK_PALM = 'mathlog_sketch_palm_v1';
-  var SK_PREF = { tool: 'mathlog_sketch_tool', color: 'mathlog_sketch_color', size: 'mathlog_sketch_size:' };
+  var SK_PREF = { tool: 'mathlog_sketch_tool', color: 'mathlog_sketch_color', size: 'mathlog_sketch_size:', recent: 'mathlog_sketch_recent' };
   var localImages = {};
   var idbPromise = null;
 
@@ -863,7 +863,11 @@
 
   /* ───────────────────────── 펜 필기 엔진 (삼성노트식 7종 펜·형광펜·지우개, S펜 필압·팜 리젝션·실행취소) ───────────────────────── */
   var editMode = 'type';
-  var PEN_COLORS = ['#1C1C1E', '#636366', '#1E3A8A', '#2563EB', '#0EA5E9', '#16A34A', '#FACC15', '#F97316', '#DC2626', '#EC4899', '#7C3AED'];
+  /* 28색 팔레트 (기본 5 · 선명 14 · 파스텔·형광 9) — 미니앱과 완전히 같은 구성·순서 */
+  var PEN_COLORS = ['#111827', '#374151', '#6b7280', '#9ca3af', '#ffffff', '#1e3a8a', '#2563eb', '#0ea5e9', '#0d9488', '#16a34a', '#65a30d', '#facc15', '#f97316', '#ef4444', '#f43f5e', '#ec4899', '#9333ea', '#4f46e5', '#8b4513', '#fef08a', '#99f6e4', '#bbf7d0', '#bae6fd', '#ddd6fe', '#fbcfe8', '#fed7aa', '#881337', '#14532d'];
+  var RECENT_MAX = 6;
+  /* 예전 11색 팔레트에서 저장된 색을 새 28색 팔레트의 같은 색으로 이어 준다 */
+  var LEGACY_COLORS = { '#1c1c1e': '#111827', '#636366': '#6b7280', '#dc2626': '#ef4444', '#7c3aed': '#9333ea' };
   var PEN_LABELS = {
     ballpoint: '볼펜', fountain: '만년필', calligraphy: '캘리그라피', pencil: '연필', brush: '붓펜',
     highlighter: '형광펜', eraser: '지우개'
@@ -876,6 +880,7 @@
     cw: 0, ch: 0, dpr: 1, strokes: [], redo: [], cur: null,
     tool: 'ballpoint', color: PEN_COLORS[0], size: PEN_DEFAULT_SIZE.ballpoint,
     sizes: (function () { var o = {}; for (var k in PEN_DEFAULT_SIZE) o[k] = PEN_DEFAULT_SIZE[k]; return o; })(),
+    recent: [],
     paper: 'plain', palm: false,
     pointerId: null, liveOn: false, liveRaf: 0, touchToastAt: 0, lastCaret: null, caretTouched: false,
     photoCaret: null
@@ -914,7 +919,9 @@
   }
   function softColor(hex) {
     var c = parseHex(hex) || [250, 204, 21];
-    var f = 0.22;
+    var lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+    /* 이미 밝은 파스텔·형광 색은 더 흐리지 않고 그대로 — 형광펜에서 맑게 보이도록 */
+    var f = lum >= 180 ? 0 : 0.22;
     return 'rgb(' + Math.round(c[0] + (255 - c[0]) * f) + ',' + Math.round(c[1] + (255 - c[1]) * f) + ',' + Math.round(c[2] + (255 - c[2]) * f) + ')';
   }
   function prand(n) {
@@ -1092,6 +1099,7 @@
     if (tool === 'highlighter') {
       var hw = basePx('highlighter', st.size);
       ctx.globalAlpha = 0.36;
+      ctx.globalCompositeOperation = 'multiply';
       var hc = softColor(st.color);
       ctx.strokeStyle = hc;
       ctx.fillStyle = hc;
@@ -1199,7 +1207,8 @@
       var col = String(sws[i].getAttribute('data-color') || '').toLowerCase();
       var on = col === String(SK.color).toLowerCase();
       sws[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) matched = true;
+      /* 최근 쓴 색 스와치는 선택 표시만 하고, 커스텀(+) 표시는 팔레트 안 색일 때만 해제한다 */
+      if (on && !sws[i].classList.contains('sk-recent')) matched = true;
     }
     var wrap = $('sk-custom-wrap'), inp = $('sk-color-custom');
     if (wrap) {
@@ -1217,6 +1226,64 @@
       wrap.setAttribute('aria-pressed', matched ? 'false' : 'true');
     }
     if (inp && /^#[0-9a-fA-F]{6}$/.test(SK.color)) inp.value = SK.color;
+  }
+
+  function hexLuminance(hex) {
+    var c = parseHex(hex);
+    if (!c) return 0;
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+  }
+
+  function colorName(hex) {
+    var h = String(hex || '').toLowerCase();
+    var el = document.querySelector('#sk-palette-panel [data-color="' + h + '"]');
+    return (el && el.getAttribute('aria-label')) || h;
+  }
+
+  function setPaletteOpen(open) {
+    var panel = $('sk-palette-panel'), btn = $('btn-sk-palette');
+    if (!panel || !btn) return;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* 최근 쓴 색 (최대 RECENT_MAX개, 최신순 · localStorage 'mathlog_sketch_recent') */
+  function rememberColor(color) {
+    var h = String(color || '').toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(h)) return;
+    var next = [h];
+    for (var i = 0; i < SK.recent.length; i++) {
+      if (String(SK.recent[i]).toLowerCase() !== h) next.push(SK.recent[i]);
+    }
+    SK.recent = next.slice(0, RECENT_MAX);
+    prefSet(SK_PREF.recent, JSON.stringify(SK.recent));
+    renderRecentColors();
+  }
+
+  function renderRecentColors() {
+    var list = $('sk-recent-list'), grp = $('sk-recent-group');
+    if (grp) grp.hidden = !SK.recent.length;
+    if (!list) return;
+    list.innerHTML = '';
+    for (var i = 0; i < SK.recent.length; i++) {
+      (function (hex) {
+        var b = document.createElement('button');
+        b.setAttribute('type', 'button');
+        b.className = 'sk-swatch sk-recent';
+        b.setAttribute('data-color', hex);
+        b.setAttribute('aria-label', '최근 색 · ' + colorName(hex));
+        b.setAttribute('aria-pressed', 'false');
+        b.style.setProperty('--sw', hex);
+        b.style.setProperty('--chk', hexLuminance(hex) > 150 ? '#1c1c1e' : '#ffffff');
+        b.addEventListener('click', function () {
+          setSketchColor(hex);
+          var panel = $('sk-palette-panel');
+          if (panel && !panel.hidden) setPaletteOpen(false);
+        });
+        list.appendChild(b);
+      })(SK.recent[i]);
+    }
+    syncColorUi();
   }
 
   function syncWidthUi() {
@@ -1240,10 +1307,11 @@
     syncWidthUi();
   }
 
-  function setSketchColor(color) {
+  function setSketchColor(color, keepRecent) {
     if (!/^#[0-9a-fA-F]{6}$/.test(String(color || ''))) return;
     SK.color = String(color);
     prefSet(SK_PREF.color, SK.color);
+    if (!keepRecent) rememberColor(SK.color);
     syncColorUi();
     drawPenPreview();
   }
@@ -1252,12 +1320,22 @@
     var t = prefGet(SK_PREF.tool);
     if (t && PEN_LABELS[t]) SK.tool = t;
     var c = prefGet(SK_PREF.color);
-    if (c && /^#[0-9a-fA-F]{6}$/.test(c)) SK.color = c;
+    if (c && /^#[0-9a-fA-F]{6}$/.test(c)) SK.color = LEGACY_COLORS[c.toLowerCase()] || c;
     for (var k in PEN_DEFAULT_SIZE) {
       var v = parseInt(prefGet(SK_PREF.size + k), 10);
       if (isFinite(v)) SK.sizes[k] = Math.max(PEN_SIZE_MIN, Math.min(PEN_SIZE_MAX, v));
     }
     SK.size = clampNum(SK.sizes[SK.tool] != null ? SK.sizes[SK.tool] : PEN_DEFAULT_SIZE[SK.tool], PEN_SIZE_MIN, PEN_SIZE_MAX);
+    SK.recent = [];
+    try {
+      var rc = JSON.parse(prefGet(SK_PREF.recent) || '[]');
+      if (Object.prototype.toString.call(rc) === '[object Array]') {
+        for (var ri = 0; ri < rc.length && SK.recent.length < RECENT_MAX; ri++) {
+          var rh = String(rc[ri] || '').toLowerCase();
+          if (/^#[0-9a-f]{6}$/.test(rh) && SK.recent.indexOf(rh) < 0) SK.recent.push(rh);
+        }
+      }
+    } catch (e) { SK.recent = []; }
   }
 
   function ensureSketchSize() {
@@ -1324,13 +1402,13 @@
     }
   }
 
-  function compositeLive() {
+  function compositeLive(tool) {
     var ctx = skCtx(), lv = skLive();
     if (!ctx || !lv) return;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = tool === 'highlighter' ? 'multiply' : 'source-over';
     ctx.drawImage(lv, 0, 0);
     ctx.restore();
     clearLive();
@@ -1416,7 +1494,7 @@
     if (SK.cur && SK.cur.tool !== 'eraser' && SK.liveOn) {
       if (SK.liveRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(SK.liveRaf); SK.liveRaf = 0; }
       drawLiveStroke();
-      compositeLive();
+      compositeLive(SK.cur.tool);
     }
     SK.liveOn = false;
     SK.liveRaf = 0;
@@ -1741,23 +1819,34 @@
     if (btPen) btPen.addEventListener('click', function () { if (editMode !== 'pen') setEditMode('pen'); });
 
     loadSketchPrefs();
+    renderRecentColors();
     var toolBtns = document.querySelectorAll('#sketch-tools [data-tool]');
     for (var ti = 0; ti < toolBtns.length; ti++) {
       (function (b) {
         b.addEventListener('click', function () { setSketchTool(b.getAttribute('data-tool') || 'ballpoint'); });
       })(toolBtns[ti]);
     }
+    var palBtn = $('btn-sk-palette');
+    if (palBtn) palBtn.addEventListener('click', function () {
+      var panel = $('sk-palette-panel');
+      if (panel) setPaletteOpen(panel.hidden);
+    });
     var colorBtns = document.querySelectorAll('#sketch-tools [data-color]');
     for (var ci = 0; ci < colorBtns.length; ci++) {
       (function (b) {
-        b.addEventListener('click', function () { setSketchColor(b.getAttribute('data-color') || PEN_COLORS[0]); });
+        b.addEventListener('click', function () {
+          setSketchColor(b.getAttribute('data-color') || PEN_COLORS[0]);
+          var panel = $('sk-palette-panel');
+          if (panel && !panel.hidden) setPaletteOpen(false);
+        });
       })(colorBtns[ci]);
     }
     var customColor = $('sk-color-custom');
     if (customColor) {
-      var onCustomColor = function () { setSketchColor(customColor.value); };
+      var onCustomColor = function () { setSketchColor(customColor.value, true); };
+      var onCustomCommit = function () { setSketchColor(customColor.value); };
       customColor.addEventListener('input', onCustomColor);
-      customColor.addEventListener('change', onCustomColor);
+      customColor.addEventListener('change', onCustomCommit);
     }
     var widthRange = $('sk-width');
     if (widthRange) {

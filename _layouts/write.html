@@ -107,23 +107,74 @@ layout: default
                 <button type="button" class="sk-btn sk-tool" data-tool="eraser" aria-pressed="false">지우개</button>
               </div>
             </div>
-            <div class="sk-row sk-scroll">
-              <div class="sk-group sk-colors" role="group" aria-label="색상">
-                <button type="button" class="sk-swatch" data-color="#1C1C1E" style="--sw:#1C1C1E" aria-label="검정" aria-pressed="true"></button>
-                <button type="button" class="sk-swatch" data-color="#636366" style="--sw:#636366" aria-label="회색" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#1E3A8A" style="--sw:#1E3A8A" aria-label="남색" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#2563EB" style="--sw:#2563EB" aria-label="파랑" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#0EA5E9" style="--sw:#0EA5E9;--chk:#0b2a3a" aria-label="하늘" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#16A34A" style="--sw:#16A34A" aria-label="초록" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#FACC15" style="--sw:#FACC15;--chk:#3a2c00" aria-label="노랑" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#F97316" style="--sw:#F97316" aria-label="주황" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#DC2626" style="--sw:#DC2626" aria-label="빨강" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#EC4899" style="--sw:#EC4899" aria-label="분홍" aria-pressed="false"></button>
-                <button type="button" class="sk-swatch" data-color="#7C3AED" style="--sw:#7C3AED" aria-label="보라" aria-pressed="false"></button>
+            <div class="sk-row sk-color-row">
+              <div class="sk-group sk-colors sk-color-scroll" id="sk-color-quick" role="group" aria-label="빠른 색상">
+                <button type="button" class="sk-swatch sk-quick" data-color="#111827" style="--sw:#111827" aria-label="검정" aria-pressed="true"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#6b7280" style="--sw:#6b7280" aria-label="회색" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#ef4444" style="--sw:#ef4444" aria-label="레드" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#f97316" style="--sw:#f97316" aria-label="오렌지" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#facc15" style="--sw:#facc15;--chk:#1c1c1e" aria-label="옐로우" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#16a34a" style="--sw:#16a34a" aria-label="에메랄드" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#0ea5e9" style="--sw:#0ea5e9" aria-label="스카이블루" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#2563eb" style="--sw:#2563eb" aria-label="로열블루" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#1e3a8a" style="--sw:#1e3a8a" aria-label="네이비" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#9333ea" style="--sw:#9333ea" aria-label="퍼플" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#ec4899" style="--sw:#ec4899" aria-label="핑크" aria-pressed="false"></button>
+                <button type="button" class="sk-swatch sk-quick" data-color="#8b4513" style="--sw:#8b4513" aria-label="브라운" aria-pressed="false"></button>
                 <label class="sk-swatch sk-custom" id="sk-custom-wrap" title="직접 색 고르기" aria-label="직접 색 고르기">
-                  <input type="color" id="sk-color-custom" value="#2563EB" aria-label="직접 색 고르기">
+                  <input type="color" id="sk-color-custom" value="#111827" aria-label="직접 색 고르기">
                   <span aria-hidden="true">+</span>
                 </label>
+              </div>
+              <button type="button" class="sk-btn sk-palette-toggle" id="btn-sk-palette" aria-expanded="false" aria-controls="sk-palette-panel">전체 색 <span class="sk-caret" aria-hidden="true">▾</span></button>
+            </div>
+            <div class="sk-palette" id="sk-palette-panel" hidden>
+              <div class="sk-pal-group" id="sk-recent-group" role="group" aria-label="최근 쓴 색" hidden>
+                <span class="sk-pal-label" aria-hidden="true">최근</span>
+                <div class="sk-pal-swatches" id="sk-recent-list"></div>
+              </div>
+              <div class="sk-pal-group" role="group" aria-label="기본·무채색">
+                <span class="sk-pal-label" aria-hidden="true">기본</span>
+                <div class="sk-pal-swatches">
+                  <button type="button" class="sk-swatch" data-color="#111827" style="--sw:#111827" aria-label="검정" aria-pressed="true"></button>
+                  <button type="button" class="sk-swatch" data-color="#374151" style="--sw:#374151" aria-label="차콜" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#6b7280" style="--sw:#6b7280" aria-label="회색" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#9ca3af" style="--sw:#9ca3af;--chk:#1c1c1e" aria-label="연회색" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#ffffff" style="--sw:#ffffff;--chk:#1c1c1e" aria-label="흰색" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div class="sk-pal-group" role="group" aria-label="선명한 색">
+                <span class="sk-pal-label" aria-hidden="true">선명</span>
+                <div class="sk-pal-swatches">
+                  <button type="button" class="sk-swatch" data-color="#1e3a8a" style="--sw:#1e3a8a" aria-label="네이비" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#2563eb" style="--sw:#2563eb" aria-label="로열블루" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#0ea5e9" style="--sw:#0ea5e9" aria-label="스카이블루" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#0d9488" style="--sw:#0d9488" aria-label="틸" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#16a34a" style="--sw:#16a34a" aria-label="에메랄드" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#65a30d" style="--sw:#65a30d" aria-label="라임" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#facc15" style="--sw:#facc15;--chk:#1c1c1e" aria-label="옐로우" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#f97316" style="--sw:#f97316" aria-label="오렌지" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#ef4444" style="--sw:#ef4444" aria-label="레드" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#f43f5e" style="--sw:#f43f5e" aria-label="코랄" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#ec4899" style="--sw:#ec4899" aria-label="핑크" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#9333ea" style="--sw:#9333ea" aria-label="퍼플" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#4f46e5" style="--sw:#4f46e5" aria-label="인디고" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#8b4513" style="--sw:#8b4513" aria-label="브라운" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div class="sk-pal-group" role="group" aria-label="파스텔·형광 색">
+                <span class="sk-pal-label" aria-hidden="true">파스텔</span>
+                <div class="sk-pal-swatches">
+                  <button type="button" class="sk-swatch" data-color="#fef08a" style="--sw:#fef08a;--chk:#1c1c1e" aria-label="파스텔 옐로우" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#99f6e4" style="--sw:#99f6e4;--chk:#1c1c1e" aria-label="파스텔 민트" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#bbf7d0" style="--sw:#bbf7d0;--chk:#1c1c1e" aria-label="파스텔 그린" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#bae6fd" style="--sw:#bae6fd;--chk:#1c1c1e" aria-label="파스텔 블루" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#ddd6fe" style="--sw:#ddd6fe;--chk:#1c1c1e" aria-label="파스텔 라벤더" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#fbcfe8" style="--sw:#fbcfe8;--chk:#1c1c1e" aria-label="파스텔 핑크" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#fed7aa" style="--sw:#fed7aa;--chk:#1c1c1e" aria-label="파스텔 피치" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#881337" style="--sw:#881337" aria-label="버건디" aria-pressed="false"></button>
+                  <button type="button" class="sk-swatch" data-color="#14532d" style="--sw:#14532d" aria-label="다크그린" aria-pressed="false"></button>
+                </div>
               </div>
             </div>
             <div class="sk-row">

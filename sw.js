@@ -4,7 +4,7 @@
  *   - 온라인이면 항상 네트워크에서 최신본을 받고(글 수정이 즉시 반영),
  *     받은 응답은 캐시에 갱신해 둔다.
  *   - 네트워크가 없을 때만 캐시에 저장된 화면/자원을 돌려준다.
- * 캐시 내용을 바꿀 때는 CACHE 버전만 올리면 된다. (예: 'math-log-v9')
+ * 캐시 내용을 바꿀 때는 CACHE 버전만 올리면 된다. (예: 'math-log-v10')
  *
  * KaTeX(CSS·JS·auto-render·폰트)는 저장소에 포함된 로컬 번들(/assets/vendor/katex/)을
  * 설치 시 미리 캐시해 두므로, 한 번 설치된 뒤에는 오프라인에서도 /write/ 미리보기의
@@ -14,7 +14,7 @@
  * 같은 파일이라도 배포마다 다른 URL이 된다. 캐시 키는 원래 요청 URL 그대로 쓰고,
  * 오프라인 폴백만 ignoreSearch로 쿼리스트링을 무시해 PRECACHE 항목과 매칭한다.
  */
-const CACHE = 'math-log-v9';
+const CACHE = 'math-log-v10';
 
 const KATEX_FONTS = [
   'KaTeX_AMS-Regular.woff',
