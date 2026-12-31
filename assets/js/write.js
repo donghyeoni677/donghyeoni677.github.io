@@ -67,7 +67,7 @@
     var changed = false;
     arr.forEach(function (it) {
       // 업로드 도중에 앱이 닫혔다면 다시 대기 상태로 복구
-      if (it.status === 'uploading') { it.status = 'queued'; changed = true; }
+      if (it.status === 'uploading') { it.status = 'queued'; it.recovered = true; changed = true; }
       if (!it.status) { it.status = 'queued'; changed = true; }
       if (typeof it.tags === 'undefined' || it.tags === null) it.tags = [];
       if (typeof it.error === 'undefined') it.error = null;
@@ -223,6 +223,15 @@
         (has3 ? B64.charAt(e4) : '=');
     }
     return out;
+  }
+
+  function base64ToUtf8(b64) {
+    try {
+      var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      try { return decodeURIComponent(escape(bin)); } catch (e) { return bin; }
+    } catch (e) {
+      return '';
+    }
   }
 
   /* ───────────────────────── 미리보기용 마크다운 → HTML ───────────────────────── */
@@ -450,7 +459,7 @@
           e.status = 409;
           throw e;
         }
-        return { exists: true, sha: res.data && res.data.sha };
+        return { exists: true, sha: res.data && res.data.sha, content: res.data && res.data.content };
       }
       if (res.status === 404) return { exists: false, sha: null };
       throw ghError(res);
@@ -494,9 +503,14 @@
     function createOrUpdate() {
       return getExisting(token, item.filename, true).then(function (info) {
         if (info.exists) {
-          if (item.sha) {
+          if (item.sha || item.recovered) {
             // 이 대기열 항목이 전에 올린 파일 → 최신 sha로 덮어쓰기(수정)
             return putTo(item.filename, info.sha);
+          }
+          // 업로드 도중에 앱이 닫혀 GitHub에는 이미 올라갔는데 상태가 error로 남은 경우:
+          // 원격 파일 내용이 지금 올리려는 글과 똑같으면 이미 성공한 것으로 처리한다.
+          if (info.content && base64ToUtf8(info.content) === buildMarkdown(item)) {
+            return Promise.resolve({ sha: info.sha, url: postUrlFromFilename(item.filename) });
           }
           // 다른 글이 같은 파일명을 이미 사용 중 → 겹치지 않는 새 slug(-2, -3 …)로 생성
           return findFreeFilename(token, item.filename, 2).then(function (freeName) {
@@ -546,6 +560,7 @@
           item.status = 'uploaded';
           item.error = null;
           item.sha = res.sha || item.sha || '';
+          item.recovered = false;
           item.uploadedUrl = res.url;
           saveQueue();
           if (hasDom) renderQueue();
