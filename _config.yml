@@ -51,6 +51,7 @@ blog_categories:
 include:
   - manifest.webmanifest
   - write/manifest.json
+  - planner/manifest.json
   - sw.js
 
 # ── 빌드에서 제외 ───────────────────────────────────────────────

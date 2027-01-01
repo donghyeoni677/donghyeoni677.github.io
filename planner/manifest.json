@@ -1,0 +1,26 @@
+{
+  "id": "/planner/",
+  "name": "경북대 전자공학부 플래너",
+  "short_name": "KNU 플래너",
+  "description": "경북대학교 IT대학 전자공학부 플래너 — 졸업요건, 트랙·커리큘럼, 교수님, 시간표",
+  "lang": "ko-KR",
+  "start_url": "/planner/",
+  "scope": "/planner/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/assets/images/planner-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/planner-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

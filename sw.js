@@ -14,7 +14,7 @@
  * 같은 파일이라도 배포마다 다른 URL이 된다. 캐시 키는 원래 요청 URL 그대로 쓰고,
  * 오프라인 폴백만 ignoreSearch로 쿼리스트링을 무시해 PRECACHE 항목과 매칭한다.
  */
-const CACHE = 'math-log-v16';
+const CACHE = 'math-log-v17';
 
 const KATEX_FONTS = [
   'KaTeX_AMS-Regular.woff',
@@ -60,7 +60,11 @@ const PRECACHE = [
   '/write/manifest.json',
   '/assets/images/write-icon-192.png',
   '/assets/images/write-icon-512.png',
-  '/assets/images/write-apple-180.png'
+  '/assets/images/write-apple-180.png',
+  '/planner/manifest.json',
+  '/assets/images/planner-icon-192.png',
+  '/assets/images/planner-icon-512.png',
+  '/assets/images/planner-apple-180.png'
 ].concat(KATEX_FONTS);
 
 /* 설치: 필요한 기본 파일을 미리 캐시해 두고 바로 활성화 */
