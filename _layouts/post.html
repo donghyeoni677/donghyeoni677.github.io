@@ -17,7 +17,17 @@ layout: default
       </div>
       <h1 class="post-title">{{ page.title }}</h1>
       {%- if page.description -%}
+      {%- comment -%}
+        자동 요약(description)이 본문 첫머리와 거의 같은 말이면 상세 화면에서는 생략한다.
+        (홈 카드의 미리보기는 그대로 유지) 본문과 다른 한 줄 소개면 그대로 보여 준다.
+      {%- endcomment -%}
+      {%- assign lead_norm = page.description | strip_newlines | replace: ' ', '' | downcase -%}
+      {%- assign body_norm = content | strip_html | strip_newlines | replace: ' ', '' | downcase -%}
+      {%- assign lead_probe = lead_norm | slice: 0, 24 -%}
+      {%- assign body_head = body_norm | slice: 0, 600 -%}
+      {%- unless body_head contains lead_probe -%}
       <p class="post-lead">{{ page.description }}</p>
+      {%- endunless -%}
       {%- endif -%}
     </header>
 

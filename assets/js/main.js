@@ -28,6 +28,29 @@
     });
   }
 
+  /* ─────────────────── 1.5 상단 리드 중복 정리 (하이루 글 등) ─────────────────── */
+  // 자동 요약(description)이 본문 첫머리와 거의 같은 말이면 상세 화면에서 숨긴다.
+  // 홈 카드의 미리보기는 description을 그대로 쓰므로 영향받지 않는다.
+  var LEAD_DEDUPE_MIN = 8;
+  var LEAD_DEDUPE_PROBE = 24;
+  function stripForMatch(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase();
+  }
+  function leadOverlapsBody(leadText, bodyText) {
+    var lead = stripForMatch(leadText);
+    var body = stripForMatch(bodyText).slice(0, 600);
+    if (!lead || !body) return false;
+    var probe = lead.slice(0, LEAD_DEDUPE_PROBE);
+    if (probe.length < LEAD_DEDUPE_MIN) return body.indexOf(lead) !== -1;
+    return body.indexOf(probe) !== -1;
+  }
+  function initLeadDedupe() {
+    var lead = document.querySelector('.post-lead');
+    var body = document.querySelector('.post-content');
+    if (!lead || !body) return;
+    if (leadOverlapsBody(lead.textContent, body.textContent)) lead.hidden = true;
+  }
+
   /* ───────────────────────── 2. 카테고리 필터 ───────────────────────── */
   function initCategoryFilter() {
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
@@ -305,6 +328,7 @@
   function boot() {
     initThemeToggle();
     initCategoryFilter();
+    initLeadDedupe();
     renderEmbeds();
     renderMath();
   }
@@ -344,7 +368,8 @@
       parseEmbedUrl: parseEmbedUrl,
       findStandaloneUrl: findStandaloneUrl,
       createEmbedElement: createEmbedElement,
-      renderEmbeds: renderEmbeds
+      renderEmbeds: renderEmbeds,
+      leadOverlapsBody: leadOverlapsBody
     };
   }
 })();

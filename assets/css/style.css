@@ -244,6 +244,7 @@ img { max-width: 100%; height: auto; }
   border: 1px solid rgba(255, 255, 255, 0.08);
   background-color: #14181d;
   background-image:
+    radial-gradient(120% 140% at 12% 30%, rgba(5, 8, 12, 0.5) 0%, rgba(5, 8, 12, 0.28) 48%, rgba(5, 8, 12, 0) 78%),
     linear-gradient(180deg, rgba(9, 12, 16, 0.52) 0%, rgba(9, 12, 16, 0.66) 55%, rgba(9, 12, 16, 0.82) 100%),
     url('/assets/images/hero-chalkboard.jpg');
   background-size: cover;
@@ -276,6 +277,7 @@ img { max-width: 100%; height: auto; }
 
 [data-theme="dark"] .hero {
   background-image:
+    radial-gradient(120% 140% at 12% 30%, rgba(3, 5, 8, 0.52) 0%, rgba(3, 5, 8, 0.3) 48%, rgba(3, 5, 8, 0) 78%),
     linear-gradient(180deg, rgba(6, 8, 11, 0.56) 0%, rgba(6, 8, 11, 0.7) 55%, rgba(6, 8, 11, 0.86) 100%),
     url('/assets/images/hero-chalkboard.jpg');
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
@@ -790,7 +792,8 @@ img { max-width: 100%; height: auto; }
 
   .post-card { padding: 1.15rem 1.15rem 1.05rem; }
   .post-card-title { font-size: 1.1rem; }
-  .prose { font-size: 0.98rem; line-height: 1.82; }
+  .prose { font-size: 0.98rem; line-height: 1.88; }
+  .prose p { margin-bottom: 1.25rem; }
   .prose h2 { font-size: 1.22rem; }
   .katex { font-size: 1.04em; }
 
