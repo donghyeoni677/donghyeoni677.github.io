@@ -19,11 +19,13 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <!-- PWA: 매니페스트 · 앱 아이콘 · 홈 화면 추가 -->
-  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- 페이지별로 별도 앱처럼 설치되게 하려면 front matter에 manifest: /write/manifest.json 처럼 지정한다. -->
+  <link rel="manifest" href="{{ page.manifest | default: '/manifest.webmanifest' }}">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ page.apple_touch_icon | default: '/assets/images/apple-touch-icon.png' }}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ page.app_title | default: site.title }}">
 
   <!-- 한국어 폰트: IBM Plex Sans KR (Google Fonts) + 고정폭 JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -50,6 +50,7 @@ blog_categories:
 # ── PWA 파일이 빌드에서 빠지지 않도록 명시 ─────────────────────
 include:
   - manifest.webmanifest
+  - write/manifest.json
   - sw.js
 
 # ── 빌드에서 제외 ───────────────────────────────────────────────
